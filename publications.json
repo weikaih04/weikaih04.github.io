@@ -153,7 +153,7 @@
       },
       "selected": true,
       "tldr": "SOTA VLAs by AI2—fully open weights, code, and data, including 720+ hours of bimanual demonstrations. 87.1% success on real-world zero-shot Franka tasks vs. 45.2% for π0.5.",
-      "github_stars": 840,
+      "github_stars": 841,
       "citations": 0
     },
     {
@@ -199,7 +199,7 @@
       },
       "selected": true,
       "tldr": "Unified promptable 3D detection model supporting text, box, and point prompts with optional depth input. Trained on 1M+ in-the-wild images with 13.5K categories. Deployed on iPhone, Meta Quest, and robotics platforms.",
-      "github_stars": 641,
+      "github_stars": 642,
       "citations": 0
     },
     {
@@ -275,7 +275,7 @@
       "selected": false,
       "tldr": "636K videos, 6.6M objects, 52M attributes, 6.7M relations—SVG2 is the first large-scale panoptic video scene graph dataset. TRASER, trained on SVG2, improves relation detection by +15–20% and object prediction by +30–40% over strongest baselines, and boosts VQA accuracy by up to +4.6% when its scene graphs augment VLMs.",
       "github_stars": 0,
-      "citations": 5
+      "citations": 6
     },
     {
       "id": "molmo2",
@@ -420,7 +420,7 @@
       "selected": false,
       "tldr": "Scene graph programming generates infinite compositional scenes—systematically improves text-to-image, text-to-video and text-to-3D models. Also support RL training!",
       "github_stars": 59,
-      "citations": 4
+      "citations": 5
     },
     {
       "id": "provision",
