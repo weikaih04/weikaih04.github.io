@@ -118,10 +118,10 @@ test('optional video poster is escaped and only exact contain enables the fixed 
 });
 
 test('existing publication records and their rendered media remain unchanged', () => {
-  const head = path => execFileSync('git', ['show', `HEAD:${path}`], { cwd: root, encoding: 'utf8' });
-  const existing = JSON.parse(head('publications.json')).publications;
+  const baseline = path => execFileSync('git', ['show', `8b2c1ba1ef2e4d88ad207858412505414a9ddd54:${path}`], { cwd: root, encoding: 'utf8' });
+  const existing = JSON.parse(baseline('publications.json')).publications;
   assert.deepEqual(publications.filter(p => !expected.some(entry => entry.id === p.id)), existing);
-  const original = mediaRenderer(head('assets/js/publications.js'));
+  const original = mediaRenderer(baseline('assets/js/publications.js'));
   const current = mediaRenderer(readFileSync(join(root, 'assets/js/publications.js'), 'utf8'));
   for (const paper of existing) {
     assert.equal(paper.poster, undefined, paper.id);
