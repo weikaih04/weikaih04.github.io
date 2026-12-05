@@ -80,7 +80,8 @@
         "video": "https://complete-3d.github.io/static/video/qual/bde1e479ad_ours_est.mp4"
       },
       "selected": false,
-      "tldr": "Reconstructs observed geometry while completing unseen regions into textured 3D scenes. Reduces observed-region Chamfer distance vs. GenRecon by 22.6% on ScanNet++ and 44.4% on Replica."
+      "tldr": "Reconstructs observed geometry while completing unseen regions into textured 3D scenes. Reduces observed-region Chamfer distance vs. GenRecon by 22.6% on ScanNet++ and 44.4% on Replica.",
+      "github_stars": 4
     },
     {
       "id": "ivg",
@@ -121,7 +122,8 @@
         "video": "https://interactive-visual-gym.salesforceairesearch.com/technical/media/persona-skilled.mp4"
       },
       "selected": false,
-      "tldr": "Evaluates and trains visual assistants in closed loop with simulated users across cooking, household, and mobile tasks. IVG-Bench spans 315 scenarios; the best evaluated model completes only 53.5% within the time limit."
+      "tldr": "Evaluates and trains visual assistants in closed loop with simulated users across cooking, household, and mobile tasks. IVG-Bench spans 315 scenarios; the best evaluated model completes only 53.5% within the time limit.",
+      "github_stars": 11
     },
     {
       "id": "reflex",
@@ -276,7 +278,7 @@
       },
       "selected": true,
       "tldr": "SOTA VLAs by AI2—fully open weights, code, and data, including 720+ hours of bimanual demonstrations. 87.1% success on real-world zero-shot Franka tasks vs. 45.2% for π0.5.",
-      "github_stars": 843,
+      "github_stars": 844,
       "citations": 0
     },
     {
@@ -448,7 +450,7 @@
       "selected": true,
       "tldr": "SOTA open-sourced VLM in video understanding and visual grounding by AI2—we open-source both data and weights to facilitate fully open research. Outperforms Qwen3-VL and Eagle 2.5 on video QA and grounding benchmarks. Try out our <a href='https://playground.allenai.org/?model=molmo2-8b' target='_blank' style='color: #2563eb; text-decoration: underline;'>interactive demo</a>!",
       "github_stars": 771,
-      "citations": 236
+      "citations": 243
     },
     {
       "id": "sos",
