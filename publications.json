@@ -81,7 +81,7 @@
       },
       "selected": false,
       "tldr": "Reconstructs observed geometry while completing unseen regions into textured 3D scenes. Reduces observed-region Chamfer distance vs. GenRecon by 22.6% on ScanNet++ and 44.4% on Replica.",
-      "github_stars": 4
+      "github_stars": 10
     },
     {
       "id": "ivg",
@@ -653,7 +653,7 @@
       "selected": false,
       "tldr": "First multi-modal tool-use benchmark—4K+ human-verified tasks with 33 tools, GPT-4V achieves only 24% success rate.",
       "github_stars": 47,
-      "citations": 58
+      "citations": 59
     }
   ]
 }
