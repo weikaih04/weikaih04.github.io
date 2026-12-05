@@ -1,6 +1,129 @@
 {
   "publications": [
     {
+      "id": "molmo3",
+      "category": "Vision",
+      "themes": [
+        "3d",
+        "multimodal"
+      ],
+      "title": "Molmo3: Unifying Visual Grounding and 3D Understanding in a Fully Open Vision-Language Model",
+      "authors": [
+        "Chris Dongjoo Kim*",
+        "Sangho Lee*",
+        "Christopher Clark*",
+        "Heeseung Yun",
+        "Jaehyeon Son",
+        "Suhwan Choi",
+        "Yeonseok Jung",
+        "Taira Anderson",
+        "Sangkyu Lee",
+        "Weikai Huang",
+        "Savya Khosla",
+        "Yue Yang",
+        "Vincent Shao",
+        "Jaemin Cho",
+        "Rohun Tripathi",
+        "Zhongzheng Ren",
+        "Jae Sung Park",
+        "Winson Han",
+        "Zsolt Kira",
+        "Gunhee Kim",
+        "Ranjay Krishna",
+        "Noah A. Smith"
+      ],
+      "venue": "Technical Report",
+      "year": "2026",
+      "local_video": "img/papers/molmo3.mp4",
+      "image": "img/papers/molmo3.jpg",
+      "poster": "img/papers/molmo3.jpg",
+      "video_fit": "contain",
+      "playback_rate": 1,
+      "links": {
+        "paper": "https://allenai.org/papers/molmo3",
+        "website": "https://allenai.org/blog/molmo3",
+        "models": "https://huggingface.co/collections/allenai/molmo3",
+        "demo": "https://narrative.allen.ai/molmo3",
+        "video": "https://stream.mux.com/QKnVsR3MCvFwQqHjBHP2Tf127vv900H602/high.mp4"
+      },
+      "selected": true,
+      "tldr": "Unifies geometric perception, 2D/3D grounding, and spatial reasoning in fully open 4B/8B VLMs. Molmo3-8B scores 83.0 vs. Gemini 4 Argon's 62.0 on point-depth estimation across 17 datasets."
+    },
+    {
+      "id": "complete3d",
+      "category": "Vision",
+      "themes": [
+        "3d"
+      ],
+      "title": "Complete3D: Unified 3D Scene Reconstruction and Completion",
+      "authors": [
+        "Zirui Wang",
+        "Weikai Huang",
+        "Jieyu Zhang",
+        "Xiang Li",
+        "James M. Rehg",
+        "Zhongzheng Ren"
+      ],
+      "venue": "arXiv",
+      "year": "2026",
+      "local_video": "img/papers/complete3d.mp4",
+      "image": "img/papers/complete3d.jpg",
+      "poster": "img/papers/complete3d.jpg",
+      "video_fit": "contain",
+      "playback_rate": 1,
+      "arxiv_id": "2612.03578",
+      "github_repo": "Ziruiwang409/Complete3D",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.03578",
+        "website": "https://complete-3d.github.io/",
+        "code": "https://github.com/Ziruiwang409/Complete3D",
+        "video": "https://complete-3d.github.io/static/video/qual/bde1e479ad_ours_est.mp4"
+      },
+      "selected": false,
+      "tldr": "Reconstructs observed geometry while completing unseen regions into textured 3D scenes. Reduces observed-region Chamfer distance vs. GenRecon by 22.6% on ScanNet++ and 44.4% on Replica."
+    },
+    {
+      "id": "ivg",
+      "category": "Vision",
+      "themes": [
+        "multimodal"
+      ],
+      "title": "Interactive Visual Gym: Evaluating Visual Interaction Models with Simulated Users in Interactive Worlds",
+      "authors": [
+        "Chenhao Zheng",
+        "Zixian Ma",
+        "Kai Li",
+        "Kanchana Ranasinghe",
+        "Jieyu Zhang",
+        "Artemis Panagopoulou",
+        "Weikai Huang",
+        "Jianxu Shangguan",
+        "Yuanyuan Tan",
+        "Silvio Savarese",
+        "Juan Carlos Niebles",
+        "Ranjay Krishna",
+        "Ran Xu",
+        "Honglu Zhou"
+      ],
+      "venue": "arXiv",
+      "year": "2026",
+      "local_video": "img/papers/ivg.mp4",
+      "image": "img/papers/ivg.jpg",
+      "poster": "img/papers/ivg.jpg",
+      "video_fit": "contain",
+      "playback_rate": 1,
+      "arxiv_id": "2611.08286",
+      "github_repo": "SalesforceAIResearch/Interactive-Visual-Gym",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2611.08286",
+        "website": "https://interactive-visual-gym.salesforceairesearch.com/",
+        "code": "https://github.com/SalesforceAIResearch/Interactive-Visual-Gym",
+        "video": "https://interactive-visual-gym.salesforceairesearch.com/technical/media/persona-skilled.mp4"
+      },
+      "selected": false,
+      "tldr": "Evaluates and trains visual assistants in closed loop with simulated users across cooking, household, and mobile tasks. IVG-Bench spans 315 scenarios; the best evaluated model completes only 53.5% within the time limit."
+    },
+    {
       "id": "reflex",
       "category": "Robotics",
       "themes": [

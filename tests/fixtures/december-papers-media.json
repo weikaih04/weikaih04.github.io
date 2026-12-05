@@ -1,0 +1,134 @@
+{
+  "description": "Complete published demos, original timing; H264 muted card previews. Molmo3 capability demo, Complete3D representative orbit, IVG skilled-persona example.",
+  "papers": [
+    {
+      "id": "molmo3",
+      "source_url": "https://stream.mux.com/QKnVsR3MCvFwQqHjBHP2Tf127vv900H602/high.mp4",
+      "source": {
+        "duration_seconds": 139.4,
+        "bytes": 10379314,
+        "width": 1280,
+        "height": 720,
+        "frames": 4182,
+        "frame_rate": "30/1",
+        "sha256": "1bcc047408312940e585870bb04d2b05f7f8ff808c35b36cf6740c80c694bf55"
+      },
+      "video": "img/papers/molmo3.mp4",
+      "output": {
+        "duration_seconds": 139.4,
+        "bytes": 3104059,
+        "width": 768,
+        "height": 432,
+        "frames": 4182,
+        "frame_rate": "30/1",
+        "sha256": "157152c985f2da752f1aab27aa2d4875bac1e02fc2cb1cb75c82194f663cd1e9"
+      },
+      "poster": "img/papers/molmo3.jpg",
+      "poster_seconds": 1,
+      "playback_rate": 1,
+      "ffmpeg_output_args": [
+        "-map",
+        "0:v:0",
+        "-an",
+        "-vf",
+        "scale=768:-2",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "medium",
+        "-crf",
+        "26",
+        "-pix_fmt",
+        "yuv420p",
+        "-movflags",
+        "+faststart"
+      ]
+    },
+    {
+      "id": "complete3d",
+      "source_url": "https://complete-3d.github.io/static/video/qual/bde1e479ad_ours_est.mp4",
+      "source": {
+        "duration_seconds": 8.0,
+        "bytes": 3760099,
+        "width": 1440,
+        "height": 1080,
+        "frames": 240,
+        "frame_rate": "30/1",
+        "sha256": "0a6dbaecf11d7f41cdb15e7d24cf86c20f77941d7b4c3a4701fe794bfccc0723"
+      },
+      "video": "img/papers/complete3d.mp4",
+      "output": {
+        "duration_seconds": 8.0,
+        "bytes": 763932,
+        "width": 768,
+        "height": 576,
+        "frames": 240,
+        "frame_rate": "30/1",
+        "sha256": "33176d906441b09a7539fcdb15193d726179462c8df2078d8f6d9fa409c55e0b"
+      },
+      "poster": "img/papers/complete3d.jpg",
+      "poster_seconds": 1,
+      "playback_rate": 1,
+      "ffmpeg_output_args": [
+        "-map",
+        "0:v:0",
+        "-an",
+        "-vf",
+        "scale=768:-2",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "medium",
+        "-crf",
+        "26",
+        "-pix_fmt",
+        "yuv420p",
+        "-movflags",
+        "+faststart"
+      ]
+    },
+    {
+      "id": "ivg",
+      "source_url": "https://interactive-visual-gym.salesforceairesearch.com/technical/media/persona-skilled.mp4",
+      "source": {
+        "duration_seconds": 30.0,
+        "bytes": 2969674,
+        "width": 1280,
+        "height": 480,
+        "frames": 750,
+        "frame_rate": "25/1",
+        "sha256": "bb7f5115202c28a4dd9a8c33dbd88cd8f4a301560138b7ad73d8abc4abdcbaba"
+      },
+      "video": "img/papers/ivg.mp4",
+      "output": {
+        "duration_seconds": 30.0,
+        "bytes": 540353,
+        "width": 768,
+        "height": 288,
+        "frames": 750,
+        "frame_rate": "25/1",
+        "sha256": "53fb093eeeb3f29f078a03852d5a8dcfab5c8a980e47e294105734f265e2310a"
+      },
+      "poster": "img/papers/ivg.jpg",
+      "poster_seconds": 1,
+      "playback_rate": 1,
+      "ffmpeg_output_args": [
+        "-map",
+        "0:v:0",
+        "-an",
+        "-vf",
+        "scale=768:-2",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "medium",
+        "-crf",
+        "26",
+        "-pix_fmt",
+        "yuv420p",
+        "-movflags",
+        "+faststart"
+      ]
+    }
+  ]
+}

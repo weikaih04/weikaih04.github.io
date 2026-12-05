@@ -202,8 +202,10 @@
   function mediaHTML(p) {
     if (p.local_video) {
       const label = `Play ${SHORT[p.id] || p.title} video larger`;
+      const poster = p.poster ? ` poster="${esc(p.poster)}"` : "";
+      const fit = p.video_fit === "contain" ? ' style="object-fit:contain"' : "";
       return `<button class="media" type="button" data-video="${esc(p.local_video)}" aria-label="${esc(label)}">
-        <video src="${esc(p.local_video)}" muted loop playsinline preload="metadata" data-rate="${p.playback_rate || 1}"></video><span class="expand">Expand</span></button>`;
+        <video src="${esc(p.local_video)}" muted loop playsinline preload="metadata" data-rate="${p.playback_rate || 1}"${poster}${fit}></video><span class="expand">Expand</span></button>`;
     }
     if (p.image) return `<span class="media"><img src="${esc(p.image)}" alt="" loading="lazy"></span>`;
     return `<span class="media"></span>`;
