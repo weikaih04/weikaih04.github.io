@@ -82,7 +82,7 @@
       },
       "selected": false,
       "tldr": "Reconstructs observed geometry while completing unseen regions into textured 3D scenes. Reduces observed-region Chamfer distance vs. GenRecon by 22.6% on ScanNet++ and 44.4% on Replica.",
-      "github_stars": 11
+      "github_stars": 15
     },
     {
       "id": "ivg",
@@ -124,7 +124,8 @@
       },
       "selected": false,
       "tldr": "Evaluates and trains visual assistants in closed loop with simulated users across cooking, household, and mobile tasks. IVG-Bench spans 315 scenarios; the best evaluated model completes only 53.5% within the time limit.",
-      "github_stars": 11
+      "github_stars": 11,
+      "citations": 0
     },
     {
       "id": "reflex",
@@ -279,7 +280,7 @@
       },
       "selected": true,
       "tldr": "SOTA VLAs by AI2—fully open weights, code, and data, including 720+ hours of bimanual demonstrations. 87.1% success on real-world zero-shot Franka tasks vs. 45.2% for π0.5.",
-      "github_stars": 845,
+      "github_stars": 844,
       "citations": 0
     },
     {
@@ -325,7 +326,7 @@
       },
       "selected": true,
       "tldr": "Unified promptable 3D detection model supporting text, box, and point prompts with optional depth input. Trained on 1M+ in-the-wild images with 13.5K categories. Deployed on iPhone, Meta Quest, and robotics platforms.",
-      "github_stars": 642,
+      "github_stars": 643,
       "citations": 0
     },
     {
