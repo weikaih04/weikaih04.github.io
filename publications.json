@@ -41,6 +41,7 @@
       "playback_rate": 1,
       "links": {
         "paper": "https://allenai.org/papers/molmo3",
+        "code": "https://github.com/allenai/molmo3",
         "website": "https://allenai.org/blog/molmo3",
         "models": "https://huggingface.co/collections/allenai/molmo3",
         "demo": "https://narrative.allen.ai/molmo3",
