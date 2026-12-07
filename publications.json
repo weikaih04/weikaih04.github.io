@@ -1,6 +1,54 @@
 {
   "publications": [
     {
+      "id": "blip3d",
+      "category": "Vision",
+      "themes": [
+        "3d"
+      ],
+      "title": "BLIP-3D: Fully Open Recipe and Data for Unified Text-to-3D and Image-to-3D Generation",
+      "authors": [
+        "Weikai Huang",
+        "An Yan",
+        "Luyu Yang",
+        "Jieyu Zhang",
+        "Ziqi Ma",
+        "Sijun Li",
+        "Jared Darlington",
+        "Hongqiao Chen",
+        "Bohao Chen",
+        "Chenhao Zheng",
+        "Letian Zhang",
+        "Silvio Savarese",
+        "Georgia Gkioxari",
+        "Zhongzheng Ren",
+        "Ranjay Krishna",
+        "Zeyuan Chen",
+        "Ran Xu"
+      ],
+      "venue": "arXiv",
+      "year": "2026",
+      "local_video": "img/papers/blip3d.mp4",
+      "image": "img/papers/blip3d.jpg",
+      "poster": "img/papers/blip3d.jpg",
+      "video_fit": "contain",
+      "playback_rate": 1,
+      "arxiv_id": "2612.04855",
+      "github_repo": "SalesforceAIResearch/BLIP-3D",
+      "github_stars": 10,
+      "links": {
+        "website": "https://weikaih04.github.io/blip3d/",
+        "arxiv": "https://arxiv.org/abs/2612.04855",
+        "code": "https://github.com/SalesforceAIResearch/BLIP-3D",
+        "models": "https://huggingface.co/weikaih/BLIP-3D",
+        "data": "https://huggingface.co/datasets/weikaih/BLIP-3D-data",
+        "demo": "https://huggingface.co/spaces/weikaih/BLIP-3D",
+        "video": "https://weikaih04.github.io/blip3d/assets/video/blip3d_demo.mp4"
+      },
+      "selected": true,
+      "tldr": "Unifies text, single-image, and unposed multi-view inputs for 3D generation with full PBR materials, trained on 1.92M assets. Binds attributes to the correct parts in 90% of compositional text prompts vs. 58% for TRELLIS-text; fully open weights, data, training recipe, and benchmark."
+    },
+    {
       "id": "molmo3",
       "github_repo": "allenai/molmo3",
       "github_stars": 60,
