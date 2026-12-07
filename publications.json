@@ -2,6 +2,8 @@
   "publications": [
     {
       "id": "molmo3",
+      "github_repo": "allenai/molmo3",
+      "github_stars": 60,
       "category": "Vision",
       "themes": [
         "3d",
