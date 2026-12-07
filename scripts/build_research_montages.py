@@ -3,6 +3,7 @@
 
 Run from any directory: python3 scripts/build_research_montages.py
 Inspect the edit list without encoding: python3 scripts/build_research_montages.py --manifest
+Rebuild selected themes: python3 scripts/build_research_montages.py --themes 3d multimodal
 
 The orchestrator uses only Python's standard library and installed ffmpeg/ffprobe.
 Fit each complete source into the full 768x432 canvas, preserving its aspect ratio
@@ -23,12 +24,12 @@ ROOT = Path(__file__).resolve().parents[1]
 WIDTH, HEIGHT, FPS = 768, 432, 24
 # (original paper filename / start seconds / length seconds)
 EDL = {
-    "3d": [("wilddet3d", 28, 4), ("wilddet3d", 36, 4), ("wilddet3d", 44, 4)],
+    "3d": [("blip3d", 18, 6), ("blip3d", 40, 6), ("wilddet3d", 28, 4), ("wilddet3d", 44, 4)],
     "robotics": [("reflex", 0, 4), ("gam", 19, 4), ("molmoact2", 35, 4)],
-    "multimodal": [("ipt", 11, 4), ("molmo2", 46, 4), ("molmo2", 51, 7)],
+    "multimodal": [("molmo3", 48, 6), ("ipt", 11, 4), ("molmo2", 46, 4), ("molmo2", 51, 7)],
 }
-# Show the question from Molmo2's complete seven-second Q&A excerpt.
-POSTER_SECONDS = {"3d": 1.5, "robotics": 1.5, "multimodal": 9.5}
+# Lead with BLIP-3D and Molmo3's box-sofa prompt/result in the refreshed posters.
+POSTER_SECONDS = {"3d": 1.5, "robotics": 1.5, "multimodal": 2.5}
 
 
 def run(*args):
@@ -77,7 +78,8 @@ def verify(path, edits):
         raise ValueError(f"Expected exactly {duration} seconds: {path}")
 
 
-def build():
+def build(themes=None):
+    themes = list(EDL) if themes is None else list(dict.fromkeys(themes))
     for executable in ("ffmpeg", "ffprobe"):
         if not shutil.which(executable):
             raise ValueError(f"Missing installed executable: {executable}")
@@ -105,7 +107,8 @@ def build():
     output.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="research-montages-") as directory:
         work = Path(directory)
-        for theme, edits in EDL.items():
+        for theme in themes:
+            edits = EDL[theme]
             parts = []
             for index, (paper, start, length) in enumerate(edits):
                 part = work / f"{theme}-{index}.mp4"
@@ -137,7 +140,7 @@ def build():
                 "-ss", POSTER_SECONDS[theme], "-i", video,
                 "-frames:v", "1", "-q:v", "2", poster)
         # Publish only complete, validated local builds. Originals are never outputs.
-        for theme in EDL:
+        for theme in themes:
             for extension in ("mp4", "jpg"):
                 target = output / f"{theme}.{extension}"
                 shutil.copyfile(work / target.name, target)
@@ -148,12 +151,14 @@ def build():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", action="store_true", help="Print the EDL without encoding")
+    parser.add_argument("--themes", nargs="+", choices=list(EDL),
+                        help="Encode only these themes; the manifest always includes all themes")
     args = parser.parse_args()
     if args.manifest:
         print(json.dumps(manifest(), indent=2))
         return
     try:
-        build()
+        build(args.themes)
     except subprocess.CalledProcessError as error:
         parser.exit(1, error.stderr.decode(errors="replace") + "\n")
     except (ValueError, OSError) as error:

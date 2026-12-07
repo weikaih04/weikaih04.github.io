@@ -1,6 +1,7 @@
 const assert = require("node:assert/strict");
-const { readFileSync } = require("node:fs");
+const { readFileSync, mkdtempSync, rmSync } = require("node:fs");
 const { join } = require("node:path");
+const { tmpdir } = require("node:os");
 const { test } = require("node:test");
 const { createHash } = require("node:crypto");
 const { execFileSync } = require("node:child_process");
@@ -9,7 +10,9 @@ const vm = require("node:vm");
 const source = readFileSync(join(__dirname, "../assets/js/publications.js"), "utf8");
 const publications = JSON.parse(readFileSync(join(__dirname, "../publications.json"), "utf8")).publications;
 const root = join(__dirname, "..");
+const BASELINE = "670367e04ee63e5fcd8903c83ebbe41f16dd6ec3";
 const manifest = JSON.parse(readFileSync(join(root, "img/research/manifest.json"), "utf8"));
+const baselineFile = path => execFileSync("git", ["show", `${BASELINE}:${path}`], { cwd: root, maxBuffer: 100_000_000 });
 
 function element() {
   return {
@@ -32,7 +35,7 @@ function setup({ reduced = false, intersectionObserver = true } = {}) {
     const fallback = { ...element(), hidden: true };
     let end = 0;
     const posterPaper = media.segments.find(segment => (end += segment.length) > media.poster_seconds).paper_id;
-    const caption = { ...element(), textContent: ({ wilddet3d: "WildDet3D", reflex: "Reflex", molmo2: "Molmo2" })[posterPaper],
+    const caption = { ...element(), textContent: ({ blip3d: "BLIP-3D", wilddet3d: "WildDet3D", reflex: "Reflex", molmo3: "Molmo3", molmo2: "Molmo2" })[posterPaper],
       dataset: { jump: posterPaper }, attributes: { href: `#pub-${posterPaper}` } };
     const theme = { querySelector: selector => ({
       ".theme-fallback": fallback, ".theme-caption": caption
@@ -97,7 +100,8 @@ test("theme-owned montages and posters describe directions and retain project ta
   }
   assert.doesNotMatch(themes.innerHTML, /src="img\/papers\//);
   assert.doesNotMatch(themes.innerHTML, /theme-controls|theme-body|data-theme-play|data-video=|<p(?! class="theme-fallback")/);
-  assert.match(themes.innerHTML, /data-jump="molmoact2">Molmo-ER<\/a>/);
+  assert.match(themes.innerHTML, /data-jump="molmo3">Molmo3<\/a>/);
+  assert.match(themes.innerHTML, /data-jump="blip3d">BLIP-3D<\/a>/);
   assert.match(themes.innerHTML, /data-jump="wilddet3d">WildDet3D<\/a>/);
   for (const video of videos) {
     assert.equal(video.playbackRate, 1);
@@ -115,10 +119,13 @@ test("theme media does not depend on an individual publication's video metadata"
   assert.match(themes.innerHTML, /data-theme-filter="robotics">View Robotics publications/);
 });
 
-test("3D shows only WildDet3D while Robotics retains GAM and publication classifications", () => {
+test("approved theme tags retain their order while Robotics and classifications stay unchanged", () => {
   const { themes } = setup();
   const cards = themes.innerHTML.split('<div class="theme">').slice(1);
-  assert.deepEqual([...new Set([...cards[0].matchAll(/data-jump="([^"]+)"/g)].map(match => match[1]))], ["wilddet3d"]);
+  const tags = card => [...card.matchAll(/class="tag" href="#pub-([^"]+)" data-jump="[^"]+">([^<]+)<\/a>/g)].map(match => [match[1], match[2]]);
+  assert.deepEqual(tags(cards[0]), [["blip3d", "BLIP-3D"], ["wilddet3d", "WildDet3D"]]);
+  assert.deepEqual(tags(cards[1]), [["reflex", "Reflex"], ["gam", "GAM"], ["molmoact2", "MolmoAct2"]]);
+  assert.deepEqual(tags(cards[2]), [["molmo3", "Molmo3"], ["molmo2", "Molmo2"], ["ipt", "IPT"]]);
   assert.match(cards[1], /data-jump="gam">GAM<\/a>/);
   const gam = publications.find(paper => paper.id === "gam");
   assert.ok(gam.themes.includes("3d"));
@@ -139,10 +146,14 @@ test("the reproducible build and generated manifest retain the exact approved ED
   assert.equal(manifest.audio, false);
   assert.equal(manifest.transition, "hard cut");
   const approved = {
-    "3d": [["wilddet3d", 28, 4], ["wilddet3d", 36, 4], ["wilddet3d", 44, 4]],
+    "3d": [["blip3d", 18, 6], ["blip3d", 40, 6], ["wilddet3d", 28, 4], ["wilddet3d", 44, 4]],
     robotics: [["reflex", 0, 4], ["gam", 19, 4], ["molmoact2", 35, 4]],
-    multimodal: [["ipt", 11, 4], ["molmo2", 46, 4], ["molmo2", 51, 7]]
+    multimodal: [["molmo3", 48, 6], ["ipt", 11, 4], ["molmo2", 46, 4], ["molmo2", 51, 7]]
   };
+  assert.deepEqual(Object.values(manifest.themes).map(entry => entry.poster_seconds), [1.5, 1.5, 2.5]);
+  assert.deepEqual(Object.keys(source_sha256).sort(), [...new Set(Object.values(approved).flat().map(([paper]) => `img/papers/${paper}.mp4`))].sort());
+  const baselineHashes = JSON.parse(baselineFile("img/research/manifest.json")).source_sha256;
+  for (const [path, hash] of Object.entries(baselineHashes)) assert.equal(source_sha256[path], hash, path);
   for (const [theme, edits] of Object.entries(approved)) {
     const entry = manifest.themes[theme];
     assert.deepEqual(entry.segments, edits.map(([paper, start, length]) => ({ paper_id: paper, source: `img/papers/${paper}.mp4`, start, length })));
@@ -181,6 +192,72 @@ test("generated media matches EDL duration and frame count with H264, no audio, 
   }
 });
 
+test("posters are extracted at the exact manifest times from the encoded full-frame montages", () => {
+  for (const entry of Object.values(manifest.themes)) {
+    const expected = execFileSync("ffmpeg", ["-v", "error", "-ss", String(entry.poster_seconds),
+      "-i", join(root, entry.video), "-frames:v", "1", "-q:v", "2", "-f", "image2pipe", "-"]);
+    assert.deepEqual(readFileSync(join(root, entry.poster)), expected, entry.poster);
+  }
+});
+
+test("builder --themes selectively encodes and publishes while defaults and the full manifest are retained under TMPDIR", () => {
+  const scratch = mkdtempSync(join(tmpdir(), "research-builder-test-"));
+  try {
+    // Stub only external media work; exercise the actual CLI, temp paths and publishing.
+    execFileSync("python3", ["-c", `
+import contextlib, importlib.util, io, json, os, subprocess, sys, tempfile
+from pathlib import Path
+from unittest.mock import patch
+sys.dont_write_bytecode = True
+spec = importlib.util.spec_from_file_location("builder", sys.argv[1])
+b = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(b)
+with tempfile.TemporaryDirectory(prefix="fixture-") as fixture:
+    b.ROOT = Path(fixture)
+    output = b.ROOT / "img/research"
+    output.mkdir(parents=True)
+    for paper in {paper for edits in b.EDL.values() for paper, _, _ in edits}:
+        path = b.ROOT / f"img/papers/{paper}.mp4"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(paper.encode())
+    for ext in ("mp4", "jpg"):
+        (output / f"robotics.{ext}").write_bytes(b"preserve robotics")
+    encoded = []
+    def fake_run(*args):
+        if "-filters" in args:
+            filters = "scale pad fps setpts setsar format".split()
+            return subprocess.CompletedProcess(args, 0, "".join(f" ... {f} V->V filter\\n" for f in filters).encode())
+        target = Path(args[-1])
+        assert target.resolve().is_relative_to(Path(os.environ["TMPDIR"]).resolve())
+        target.write_bytes(b"encoded")
+        encoded.append(target)
+        return subprocess.CompletedProcess(args, 0, b"")
+    with patch.object(b, "run", fake_run), patch.object(b, "probe", return_value={"streams": [{"codec_type": "video", "duration": "200"}]}), patch.object(b, "verify"), patch.object(b.shutil, "which", return_value="installed"), contextlib.redirect_stdout(io.StringIO()):
+        with patch.object(sys, "argv", ["builder", "--themes", "3d", "multimodal"]):
+            b.main()
+        assert {path.name for path in output.iterdir()} == {"3d.mp4", "3d.jpg", "multimodal.mp4", "multimodal.jpg", "robotics.mp4", "robotics.jpg", "manifest.json"}
+        assert not any(path.name.startswith("robotics") for path in encoded)
+        for ext in ("mp4", "jpg"):
+            assert (output / f"robotics.{ext}").read_bytes() == b"preserve robotics"
+        data = json.loads((output / "manifest.json").read_text())
+        hashes = data.pop("source_sha256")
+        assert data == b.manifest()
+        assert set(hashes) == {f"img/papers/{paper}.mp4" for edits in b.EDL.values() for paper, _, _ in edits}
+        assert all(not path.exists() for path in encoded), "temporary encodes must be cleaned up"
+        encoded.clear()
+        with patch.object(sys, "argv", ["builder"]):
+            b.main()
+        assert {path.stem for path in encoded if path.name in ("3d.mp4", "robotics.mp4", "multimodal.mp4")} == set(b.EDL)
+` , join(root, "scripts/build_research_montages.py")], { env: { ...process.env, TMPDIR: scratch } });
+    const selected = JSON.parse(execFileSync("python3", [join(root, "scripts/build_research_montages.py"), "--themes", "3d", "multimodal", "--manifest"], { encoding: "utf8" }));
+    const { source_sha256, ...settings } = manifest;
+    assert.deepEqual(selected, settings);
+    assert.throws(() => execFileSync("python3", [join(root, "scripts/build_research_montages.py"), "--themes", "invalid"], { stdio: "pipe" }), /invalid choice/);
+  } finally {
+    rmSync(scratch, { recursive: true, force: true });
+  }
+});
+
 test("every variable-length segment contains demo motion across the full frame", () => {
   const frameSize = 128 * 72;
   for (const [theme, entry] of Object.entries(manifest.themes)) {
@@ -196,7 +273,6 @@ test("every variable-length segment contains demo motion across the full frame",
           difference += Math.abs(frames[frame * frameSize + pixel] - frames[(frame - 1) * frameSize + pixel]);
         }
       }
-      // WildDet3D at 36s has subtler motion than the other approved excerpts.
       assert.ok(difference / ((segment.length * 4 - 1) * frameSize) > 0.5, `${theme}: ${segment.source} must contain motion`);
       offset += segment.length;
     });
@@ -363,10 +439,17 @@ function expectCaption(video, seconds, id, label, event = "timeupdate") {
 
 test("captions start with the paper visible in each poster and sync when the first frame loads", () => {
   const { videos } = setup();
-  assert.equal(manifest.themes.multimodal.poster_seconds, 9.5);
-  assert.match(setup().themes.innerHTML, /class="theme-caption" href="#pub-molmo2" data-jump="molmo2">Molmo2<\/a>/);
-  assert.deepEqual(videos.map(video => video.caption.textContent), ["WildDet3D", "Reflex", "Molmo2"]);
-  expectCaption(videos[2], 0, "ipt", "IPT", "loadeddata");
+  assert.match(setup().themes.innerHTML, /class="theme-caption" href="#pub-blip3d" data-jump="blip3d">BLIP-3D<\/a>/);
+  assert.match(setup().themes.innerHTML, /class="theme-caption" href="#pub-molmo3" data-jump="molmo3">Molmo3<\/a>/);
+  assert.deepEqual(videos.map(video => video.caption.textContent), ["BLIP-3D", "Reflex", "Molmo3"]);
+  expectCaption(videos[0], 0, "blip3d", "BLIP-3D", "loadeddata");
+  expectCaption(videos[2], 0, "molmo3", "Molmo3", "loadeddata");
+});
+
+test("3D captions retain BLIP-3D across both edits then switch to WildDet3D at 12s", () => {
+  const video = setup().videos[0];
+  for (const seconds of [0, 1.5, 5.999, 6, 11.999]) expectCaption(video, seconds, "blip3d", "BLIP-3D");
+  for (const seconds of [12, 15.999, 16, 19.999, 20]) expectCaption(video, seconds, "wilddet3d", "WildDet3D");
 });
 
 test("robotics captions switch at 4s and 8s and stay on MolmoAct2 through the final frame", () => {
@@ -378,10 +461,11 @@ test("robotics captions switch at 4s and 8s and stay on MolmoAct2 through the fi
   }
 });
 
-test("VLM captions show IPT for 0–4s then Molmo2 across architecture and the full Q&A", () => {
+test("VLM captions show Molmo3 for 0–6s, IPT for 6–10s, then Molmo2 through 21s", () => {
   const video = setup().videos[2];
-  for (const seconds of [0, 3.999]) expectCaption(video, seconds, "ipt", "IPT");
-  for (const seconds of [4, 7.999, 8, 9.5, 13, 14.999, 15]) expectCaption(video, seconds, "molmo2", "Molmo2");
+  for (const seconds of [0, 2.5, 5.999]) expectCaption(video, seconds, "molmo3", "Molmo3");
+  for (const seconds of [6, 9.999]) expectCaption(video, seconds, "ipt", "IPT");
+  for (const seconds of [10, 13.999, 14, 19, 20.999, 21]) expectCaption(video, seconds, "molmo2", "Molmo2");
 });
 
 test("captions update on backward and forward seeks and reset when playback loops", () => {
@@ -390,12 +474,20 @@ test("captions update on backward and forward seeks and reset when playback loop
     expectCaption(videos[1], 9, "molmoact2", "MolmoAct2", event);
     expectCaption(videos[1], 5, "gam", "GAM", event);
     expectCaption(videos[1], 1, "reflex", "Reflex", event);
-    expectCaption(videos[2], 14, "molmo2", "Molmo2", event);
-    expectCaption(videos[2], 2, "ipt", "IPT", event);
+    expectCaption(videos[0], 16, "wilddet3d", "WildDet3D", event);
+    expectCaption(videos[0], 6, "blip3d", "BLIP-3D", event);
+    expectCaption(videos[0], 12, "wilddet3d", "WildDet3D", event);
+    expectCaption(videos[2], 20, "molmo2", "Molmo2", event);
+    expectCaption(videos[2], 6, "ipt", "IPT", event);
+    expectCaption(videos[2], 2, "molmo3", "Molmo3", event);
+    expectCaption(videos[2], 10, "molmo2", "Molmo2", event);
   }
-  expectCaption(videos[2], 14.999, "molmo2", "Molmo2");
-  expectCaption(videos[2], 0.01, "ipt", "IPT");
-  for (const seconds of [0, 4, 8, 11.999, 0.01]) expectCaption(videos[0], seconds, "wilddet3d", "WildDet3D");
+  for (const event of ["timeupdate", "ended", "play"]) {
+    expectCaption(videos[2], 20.999, "molmo2", "Molmo2", event);
+    expectCaption(videos[2], 0.01, "molmo3", "Molmo3", event);
+    expectCaption(videos[0], 19.999, "wilddet3d", "WildDet3D", event);
+    expectCaption(videos[0], 0.01, "blip3d", "BLIP-3D", event);
+  }
 });
 
 test("caption timing comes from manifest segments rather than a second EDL", () => {
@@ -444,12 +536,13 @@ test("all three captions share a 6px bottom offset without theme-specific offset
   assert.doesNotMatch(css, /\.theme-media:has\(video\[data-theme="3d"\]\) \.theme-caption/);
 });
 
-test("all publication originals and publications.json remain identical to the repository versions", () => {
-  const originals = execFileSync("git", ["ls-files", "img/papers"], { cwd: root, encoding: "utf8" }).trim().split("\n").filter(Boolean);
+test("publication originals, JSON and robotics media remain byte-identical to the immutable baseline", () => {
+  const originals = execFileSync("git", ["ls-tree", "-r", "--name-only", BASELINE, "img/papers"], { cwd: root, encoding: "utf8" }).trim().split("\n").filter(Boolean);
   assert.ok(originals.length > 0);
-  for (const path of ["publications.json", ...originals]) {
-    const original = execFileSync("git", ["show", `HEAD:${path}`], { cwd: root, maxBuffer: 100_000_000 });
+  for (const path of ["publications.json", ...originals, "img/research/robotics.mp4", "img/research/robotics.jpg"]) {
+    const original = baselineFile(path);
     assert.equal(createHash("sha256").update(readFileSync(join(root, path))).digest("hex"),
       createHash("sha256").update(original).digest("hex"), path);
   }
+  assert.deepEqual(manifest.themes.robotics, JSON.parse(baselineFile("img/research/manifest.json")).themes.robotics);
 });
