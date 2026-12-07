@@ -82,7 +82,7 @@
       },
       "selected": false,
       "tldr": "Reconstructs observed geometry while completing unseen regions into textured 3D scenes. Reduces observed-region Chamfer distance vs. GenRecon by 22.6% on ScanNet++ and 44.4% on Replica.",
-      "github_stars": 18
+      "github_stars": 21
     },
     {
       "id": "ivg",
@@ -326,7 +326,7 @@
       },
       "selected": true,
       "tldr": "Unified promptable 3D detection model supporting text, box, and point prompts with optional depth input. Trained on 1M+ in-the-wild images with 13.5K categories. Deployed on iPhone, Meta Quest, and robotics platforms.",
-      "github_stars": 643,
+      "github_stars": 644,
       "citations": 0
     },
     {
