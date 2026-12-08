@@ -35,7 +35,7 @@
       "playback_rate": 1,
       "arxiv_id": "2612.04855",
       "github_repo": "SalesforceAIResearch/BLIP-3D",
-      "github_stars": 88,
+      "github_stars": 138,
       "links": {
         "website": "https://weikaih04.github.io/blip3d/",
         "arxiv": "https://arxiv.org/abs/2612.04855",
@@ -52,7 +52,7 @@
     {
       "id": "molmo3",
       "github_repo": "allenai/molmo3",
-      "github_stars": 72,
+      "github_stars": 75,
       "category": "Vision",
       "themes": [
         "3d",
@@ -502,8 +502,8 @@
       },
       "selected": true,
       "tldr": "SOTA open-sourced VLM in video understanding and visual grounding by AI2—we open-source both data and weights to facilitate fully open research. Outperforms Qwen3-VL and Eagle 2.5 on video QA and grounding benchmarks. Try out our <a href='https://playground.allenai.org/?model=molmo2-8b' target='_blank' style='color: #2563eb; text-decoration: underline;'>interactive demo</a>!",
-      "github_stars": 772,
-      "citations": 243
+      "github_stars": 773,
+      "citations": 250
     },
     {
       "id": "sos",
@@ -676,7 +676,7 @@
       "selected": false,
       "tldr": "Provided 2D/3D assets, generate 750M+ fine-grained visual questions without any human annotation—reveals SOTA VLM's weaknesses.",
       "github_stars": 71,
-      "citations": 30
+      "citations": 31
     },
     {
       "id": "mms",
