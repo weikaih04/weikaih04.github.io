@@ -35,7 +35,7 @@
       "playback_rate": 1,
       "arxiv_id": "2612.04855",
       "github_repo": "SalesforceAIResearch/BLIP-3D",
-      "github_stars": 18,
+      "github_stars": 88,
       "links": {
         "website": "https://weikaih04.github.io/blip3d/",
         "arxiv": "https://arxiv.org/abs/2612.04855",
@@ -46,12 +46,13 @@
         "video": "https://weikaih04.github.io/blip3d/assets/video/blip3d_demo.mp4"
       },
       "selected": true,
-      "tldr": "Unifies text, single-image, and unposed multi-view inputs for 3D generation with full PBR materials, trained on 1.92M assets. Binds attributes to the correct parts in 90% of compositional text prompts vs. 58% for TRELLIS-text; fully open weights, data, training recipe, and benchmark."
+      "tldr": "Unifies text, single-image, and unposed multi-view inputs for 3D generation with full PBR materials, trained on 1.92M assets. Binds attributes to the correct parts in 90% of compositional text prompts vs. 58% for TRELLIS-text; fully open weights, data, training recipe, and benchmark.",
+      "citations": 0
     },
     {
       "id": "molmo3",
       "github_repo": "allenai/molmo3",
-      "github_stars": 64,
+      "github_stars": 72,
       "category": "Vision",
       "themes": [
         "3d",
@@ -132,7 +133,7 @@
       },
       "selected": false,
       "tldr": "Reconstructs observed geometry while completing unseen regions into textured 3D scenes. Reduces observed-region Chamfer distance vs. GenRecon by 22.6% on ScanNet++ and 44.4% on Replica.",
-      "github_stars": 23
+      "github_stars": 25
     },
     {
       "id": "ivg",
@@ -376,7 +377,7 @@
       },
       "selected": true,
       "tldr": "Unified promptable 3D detection model supporting text, box, and point prompts with optional depth input. Trained on 1M+ in-the-wild images with 13.5K categories. Deployed on iPhone, Meta Quest, and robotics platforms.",
-      "github_stars": 645,
+      "github_stars": 646,
       "citations": 0
     },
     {
