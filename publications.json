@@ -35,7 +35,7 @@
       "playback_rate": 1,
       "arxiv_id": "2612.04855",
       "github_repo": "SalesforceAIResearch/BLIP-3D",
-      "github_stars": 138,
+      "github_stars": 173,
       "links": {
         "website": "https://weikaih04.github.io/blip3d/",
         "arxiv": "https://arxiv.org/abs/2612.04855",
@@ -52,7 +52,7 @@
     {
       "id": "molmo3",
       "github_repo": "allenai/molmo3",
-      "github_stars": 75,
+      "github_stars": 82,
       "category": "Vision",
       "themes": [
         "3d",
@@ -133,7 +133,7 @@
       },
       "selected": false,
       "tldr": "Reconstructs observed geometry while completing unseen regions into textured 3D scenes. Reduces observed-region Chamfer distance vs. GenRecon by 22.6% on ScanNet++ and 44.4% on Replica.",
-      "github_stars": 25
+      "github_stars": 26
     },
     {
       "id": "ivg",
@@ -331,7 +331,7 @@
       },
       "selected": true,
       "tldr": "SOTA VLAs by AI2—fully open weights, code, and data, including 720+ hours of bimanual demonstrations. 87.1% success on real-world zero-shot Franka tasks vs. 45.2% for π0.5.",
-      "github_stars": 845,
+      "github_stars": 846,
       "citations": 0
     },
     {
@@ -377,7 +377,7 @@
       },
       "selected": true,
       "tldr": "Unified promptable 3D detection model supporting text, box, and point prompts with optional depth input. Trained on 1M+ in-the-wild images with 13.5K categories. Deployed on iPhone, Meta Quest, and robotics platforms.",
-      "github_stars": 646,
+      "github_stars": 647,
       "citations": 0
     },
     {
