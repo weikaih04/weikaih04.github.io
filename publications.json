@@ -35,7 +35,7 @@
       "playback_rate": 1,
       "arxiv_id": "2612.04855",
       "github_repo": "SalesforceAIResearch/BLIP-3D",
-      "github_stars": 173,
+      "github_stars": 183,
       "links": {
         "website": "https://weikaih04.github.io/blip3d/",
         "arxiv": "https://arxiv.org/abs/2612.04855",
@@ -52,7 +52,7 @@
     {
       "id": "molmo3",
       "github_repo": "allenai/molmo3",
-      "github_stars": 82,
+      "github_stars": 84,
       "category": "Vision",
       "themes": [
         "3d",
@@ -536,7 +536,7 @@
       "selected": false,
       "tldr": "1M diverse and dense-annotated synthetic images composed by 20M synthetic object—boost GroundingDINO, Mask2Former on LVIS, gRefCOCO. First synthetic dataset surpassing real datasets in different models / benchmarks.",
       "github_stars": 50,
-      "citations": 3
+      "citations": 4
     },
     {
       "id": "trajtok",
