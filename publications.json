@@ -1,6 +1,34 @@
 {
   "publications": [
     {
+      "id": "wildtrack3d",
+      "category": "Vision",
+      "themes": [
+        "3d"
+      ],
+      "title": "WildTrack3D: Metric 3D Tracking in the Wild",
+      "authors": [
+        "Weikai Huang",
+        "Jieyu Zhang",
+        "Sijun Li",
+        "Bowen Wen",
+        "Baicheng Wu",
+        "Gehao Zhang",
+        "Bharath Hariharan",
+        "Zhongzheng Ren",
+        "Ranjay Krishna"
+      ],
+      "venue": "arXiv",
+      "year": "2026",
+      "image": "img/papers/wildtrack3d.png",
+      "arxiv_id": "2612.12963",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2612.12963"
+      },
+      "selected": true,
+      "tldr": "Prompt once with a 2D box to track objects as metric 3D boxes throughout a video. Trained on 238K videos and 2.29M object tracks; reaches 49.0 vs. 30.5 3D AUC on datasets excluded from video training, with depth input."
+    },
+    {
       "id": "blip3d",
       "category": "Vision",
       "themes": [
