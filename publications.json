@@ -20,10 +20,15 @@
       ],
       "venue": "arXiv",
       "year": "2026",
-      "image": "img/papers/wildtrack3d.png",
+      "image": "img/papers/wildtrack3d.jpg",
+      "local_video": "img/papers/wildtrack3d.mp4",
+      "poster": "img/papers/wildtrack3d.jpg",
+      "video_fit": "contain",
+      "playback_rate": 1,
       "arxiv_id": "2612.12963",
       "links": {
-        "arxiv": "https://arxiv.org/abs/2612.12963"
+        "arxiv": "https://arxiv.org/abs/2612.12963",
+        "video": "https://weikaih04.github.io/img/papers/wildtrack3d.mp4"
       },
       "selected": true,
       "tldr": "Prompt once with a 2D box to track objects as metric 3D boxes throughout a video. Trained on 238K videos and 2.29M object tracks; reaches 49.0 vs. 30.5 3D AUC on datasets excluded from video training, with depth input."
