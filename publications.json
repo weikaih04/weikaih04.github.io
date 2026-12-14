@@ -29,6 +29,8 @@
       "links": {
         "website": "https://weikaih04.github.io/wildtrack3d-page/",
         "arxiv": "https://arxiv.org/abs/2612.12963",
+        "models": "https://huggingface.co/weikaih/WildTrack3D",
+        "data": "https://huggingface.co/datasets/weikaih/WildTrack3D-2M",
         "video": "https://weikaih04.github.io/img/papers/wildtrack3d.mp4"
       },
       "selected": true,
