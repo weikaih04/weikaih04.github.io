@@ -26,9 +26,11 @@
       "video_fit": "contain",
       "playback_rate": 1,
       "arxiv_id": "2612.12963",
+      "github_repo": "weikaih04/wildtrack3d",
       "links": {
-        "website": "https://weikaih04.github.io/wildtrack3d-page/",
+        "website": "https://weikaih04.github.io/wildtrack3d/",
         "arxiv": "https://arxiv.org/abs/2612.12963",
+        "code": "https://github.com/weikaih04/wildtrack3d",
         "demo": "https://huggingface.co/spaces/weikaih/WildTrack3D",
         "models": "https://huggingface.co/weikaih/WildTrack3D",
         "data": "https://huggingface.co/datasets/weikaih/WildTrack3D-2M",
