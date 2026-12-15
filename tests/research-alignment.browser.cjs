@@ -71,7 +71,7 @@ test("exact research titles fit standard desktop and wrap naturally at narrower 
     }
     assert.equal(await page.locator(".theme-controls, .theme-body, .theme [data-video], .theme video[controls]").count(), 0);
     assert.deepEqual(await page.locator(".theme h3").allTextContents(), [
-      "3D perception & generation in the wild", "Vision-centric robot policies", "VLMs for Embodied Reasoning"
+      "3D perception & generation in the wild", "Vision-centric robot policies", "Agentic VLMs for the physical world"
     ]);
     for (const width of [1440, 1024, 801, 800, 720, 681, 680, 390, 280]) {
       await page.setViewportSize({ width, height: 1000 });

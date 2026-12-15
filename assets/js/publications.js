@@ -12,7 +12,7 @@
       filter: "Robotics"
     },
     multimodal: {
-      name: "VLMs for Embodied Reasoning",
+      name: "Agentic VLMs for the physical world",
       filter: "Multimodal",
       tags: [{ id: "molmo3" }, { id: "molmo2" }, { id: "ipt" }]
     }

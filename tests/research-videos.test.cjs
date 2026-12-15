@@ -93,7 +93,7 @@ test("theme-owned montages and posters describe directions and retain project ta
   for (const [theme, name] of [
     ["3d", "3D perception &amp; generation in the wild"],
     ["robotics", "Vision-centric robot policies"],
-    ["multimodal", "VLMs for Embodied Reasoning"]
+    ["multimodal", "Agentic VLMs for the physical world"]
   ]) {
     assert.ok(themes.innerHTML.includes(`id="theme-video-${theme}" src="img/research/${theme}.mp4" muted loop playsinline preload="auto" tabindex="0" role="button" aria-label="Play ${name} overview video; press Space or Enter to toggle playback" poster="img/research/${theme}.jpg" data-theme="${theme}"`));
     assert.ok(themes.innerHTML.includes(`data-theme-filter="${theme}">${name}</button>`));
