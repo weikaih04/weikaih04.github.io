@@ -25,7 +25,7 @@
     provision: "ProVision", tma: "Task Me Anything", mms: "m&m's"
   };
   const LINK_LABEL = {
-    arxiv: "arXiv", code: "Code", website: "Website", huggingface: "HF", demo: "Demo", data: "Data",
+    arxiv: "Paper", code: "Code", website: "Website", huggingface: "HF", demo: "Demo", data: "Data",
     blog: "Blog", app: "App", models: "Models", eval: "Eval", talk: "Talk", video: "Video", paper: "Paper"
   };
   const LINK_ORDER = ["website", "paper", "arxiv", "code", "demo", "models", "data", "eval", "video", "blog", "talk", "app"];
@@ -238,6 +238,7 @@
   function linksHTML(p) {
     const rank = k => { const i = LINK_ORDER.indexOf(k); return i < 0 ? LINK_ORDER.length : i; };
     const entries = Object.entries(p.links || {})
+      .filter(([k]) => !(k === "paper" && p.links.arxiv))
       .map((e, i) => [e, i]).sort((x, y) => rank(x[0][0]) - rank(y[0][0]) || x[1] - y[1]).map(x => x[0]);
     const seen = new Set();
     return `<p class="plinks">${entries.filter(([k, u]) => {
