@@ -14,7 +14,7 @@
     multimodal: {
       name: "Agentic VLMs for the physical world",
       filter: "Multimodal",
-      tags: [{ id: "molmo3" }, { id: "molmo2" }, { id: "ipt" }]
+      tags: [{ id: "molmo3" }, { id: "molmo2" }]
     }
   };
   // Short names used for the paper tags under each research theme
