@@ -92,6 +92,7 @@
     },
     {
       "id": "molmo3",
+      "group": "multimodal",
       "github_repo": "allenai/molmo3",
       "github_stars": 96,
       "category": "Vision",
@@ -288,6 +289,7 @@
     },
     {
       "id": "gam",
+      "group": "robotics",
       "category": "Robotics",
       "themes": [
         "3d",

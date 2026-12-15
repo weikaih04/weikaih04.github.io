@@ -4,15 +4,18 @@
   const THEMES = {
     "3d": {
       name: "3D perception & generation in the wild",
+      blurb: "Open models and data that detect, track and generate objects in metric 3D from everyday images and videos.",
       filter: "3D Vision",
       tags: [{ id: "wildtrack3d" }, { id: "blip3d" }, { id: "wilddet3d" }]
     },
     robotics: {
       name: "Vision-centric robot policies",
+      blurb: "Robot policies that act directly from vision, from reactive humanoid control to vision-language-action models.",
       filter: "Robotics"
     },
     multimodal: {
       name: "Agentic VLMs for the physical world",
+      blurb: "Open vision-language models that ground, reason and act, with the data and benchmarks behind them.",
       filter: "Multimodal",
       tags: [{ id: "molmo3" }, { id: "molmo2" }]
     }
@@ -35,6 +38,8 @@
 
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const inTheme = (p, k) => (p.themes || []).includes(k);
+  // The one section a paper is listed under in the grouped views: "group", else its first theme.
+  const groupOf = p => p.group || (p.themes || [])[0];
   const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   let PUBS = [];
@@ -267,9 +272,21 @@
     if (!list) return;
     const items = PUBS.filter(filterFn(filter));
     let html = "", year = null;
-    for (const p of items) {
-      if (p.year !== year) { year = p.year; html += `<div class="year">${esc(year)}</div>`; }
-      html += pubHTML(p);
+    if (filter === "selected" || filter === "all") {
+      // Selected / All: one section per research theme, papers in list order inside it.
+      for (const [k, t] of Object.entries(THEMES)) {
+        const group = items.filter(p => groupOf(p) === k);
+        if (!group.length) continue;
+        html += `<div class="group"><h3 class="group-name">${esc(t.name)}</h3><p class="group-blurb">${esc(t.blurb)}</p></div>`;
+        html += group.map(pubHTML).join("");
+      }
+      const rest = items.filter(p => !THEMES[groupOf(p)]);
+      if (rest.length) html += `<div class="group"><h3 class="group-name">Other</h3></div>` + rest.map(pubHTML).join("");
+    } else {
+      for (const p of items) {
+        if (p.year !== year) { year = p.year; html += `<div class="year">${esc(year)}</div>`; }
+        html += pubHTML(p);
+      }
     }
     list.innerHTML = html;
     document.querySelectorAll("#filters .chip").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.f === filter)));

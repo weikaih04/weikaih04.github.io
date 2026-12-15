@@ -75,6 +75,10 @@ Use `"local_video"` (an `.mp4` in `img/papers/`) for an autoplaying teaser, or `
 
 Do not write `github_stars` or `citations` by hand; the Action fills them in.
 
+### Sections in the Selected and All views
+
+In the **Selected** and **All** views, papers are listed under one section per research theme (title and one-line description from `THEMES` in `assets/js/publications.js`), in the order they appear in `publications.json`. A paper goes under its first entry in `themes`; set `"group"` to `"3d"`, `"robotics"` or `"multimodal"` to place it under a different one (for example Molmo3 has `themes: ["3d", "multimodal"]` and `group: "multimodal"`). The single-theme filter views stay grouped by year.
+
 ### Link labels and order (fixed for every paper)
 
 Every paper shows its links in this one order, regardless of the order in `publications.json`:
