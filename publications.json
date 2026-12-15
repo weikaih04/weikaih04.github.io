@@ -39,7 +39,8 @@
       },
       "selected": true,
       "tldr": "Prompt once with a 2D box to track objects as metric 3D boxes throughout a video. Trained on 238K videos and 2.29M object tracks; reaches 49.0 vs. 30.5 3D AUC on datasets excluded from video training, with depth input.",
-      "citations": 0
+      "citations": 0,
+      "github_stars": 3
     },
     {
       "id": "blip3d",
@@ -76,7 +77,7 @@
       "playback_rate": 1,
       "arxiv_id": "2612.04855",
       "github_repo": "SalesforceAIResearch/BLIP-3D",
-      "github_stars": 223,
+      "github_stars": 229,
       "links": {
         "website": "https://weikaih04.github.io/blip3d/",
         "arxiv": "https://arxiv.org/abs/2612.04855",
@@ -93,7 +94,7 @@
     {
       "id": "molmo3",
       "github_repo": "allenai/molmo3",
-      "github_stars": 94,
+      "github_stars": 96,
       "category": "Vision",
       "themes": [
         "3d",
@@ -284,7 +285,7 @@
       "selected": true,
       "tldr": "Within 1 s, a humanoid sees a flying box, anticipates its motion, and reacts with whole-body reflexes to catch it. Near-privileged-state performance in simulation (85.7% vs. 87.9%); real G1 demos with throws from 2.5–7 m.",
       "github_stars": 40,
-      "citations": 1
+      "citations": 2
     },
     {
       "id": "gam",
