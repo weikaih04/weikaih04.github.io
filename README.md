@@ -10,9 +10,9 @@ I am a PhD student at the University of Washington ([UW CSE RAIVN Lab](https://r
 
 ## Features
 
-- Research themes at the top; clicking one filters the publication list
+- Research themes at the top; clicking one scrolls to its section of the publication list
 - Single-column publication list with autoplaying (on-screen only) teaser videos and a click-to-expand lightbox
-- Filters: Selected / All / 3D Vision / Robotics / Multimodal (a paper can be in several)
+- Two views, Selected and All, each grouped into one section per research theme
 - Long author lists collapse to six names (your own name is always kept visible)
 - Source Serif 4 typography, warm off-white palette
 - JSON-based publication management; stars and citations auto-updated by a GitHub Action
@@ -77,7 +77,7 @@ Do not write `github_stars` or `citations` by hand; the Action fills them in.
 
 ### Sections in the Selected and All views
 
-In the **Selected** and **All** views, papers are listed under one section per research theme (title and one-line description from `THEMES` in `assets/js/publications.js`), in the order they appear in `publications.json`. A paper goes under its first entry in `themes`; set `"group"` to `"3d"`, `"robotics"` or `"multimodal"` to place it under a different one (for example Molmo3 has `themes: ["3d", "multimodal"]` and `group: "multimodal"`). The single-theme filter views stay grouped by year.
+In the **Selected** and **All** views, papers are listed under one section per research theme (title and one-line description from `THEMES` in `assets/js/publications.js`), in the order they appear in `publications.json`. A paper goes under its first entry in `themes`; set `"group"` to `"3d"`, `"robotics"` or `"multimodal"` to place it under a different one (for example Molmo3 has `themes: ["3d", "multimodal"]` and `group: "multimodal"`). There are no per-theme filter buttons: clicking a research theme at the top scrolls to its section.
 
 ### Link labels and order (fixed for every paper)
 

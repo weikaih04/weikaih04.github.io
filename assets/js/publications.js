@@ -49,9 +49,7 @@
 
   const FILTERS = () => [
     ["selected", "Selected", p => p.selected],
-    ["all", "All", () => true],
-    null,
-    ...Object.entries(THEMES).map(([k, t]) => [k, t.filter, p => inTheme(p, k)])
+    ["all", "All", () => true]
   ];
   const filterFn = key => (FILTERS().find(f => f && f[0] === key) || FILTERS()[1])[2];
 
@@ -81,8 +79,9 @@
     el.addEventListener("click", e => {
       const t = e.target.closest("[data-theme-filter]");
       if (t) {
-        filter = t.dataset.themeFilter; render();
-        document.getElementById("publications").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+        // Themes are sections of the list, not filters: scroll to that section.
+        const g = document.getElementById("group-" + t.dataset.themeFilter) || document.getElementById("publications");
+        g.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
         return;
       }
       const j = e.target.closest("[data-jump]");
@@ -277,7 +276,7 @@
       for (const [k, t] of Object.entries(THEMES)) {
         const group = items.filter(p => groupOf(p) === k);
         if (!group.length) continue;
-        html += `<div class="group"><h3 class="group-name">${esc(t.name)}</h3><p class="group-blurb">${esc(t.blurb)}</p></div>`;
+        html += `<div class="group" id="group-${esc(k)}"><h3 class="group-name">${esc(t.name)}</h3><p class="group-blurb">${esc(t.blurb)}</p></div>`;
         html += group.map(pubHTML).join("");
       }
       const rest = items.filter(p => !THEMES[groupOf(p)]);
@@ -309,7 +308,7 @@
   function revealPub(id, flash) {
     const p = PUBS.find(x => x.id === id);
     if (!p) return;
-    if (!filterFn(filter)(p)) { filter = (p.themes && p.themes[0]) || "all"; render(); }
+    if (!filterFn(filter)(p)) { filter = "all"; render(); }
     const el = document.getElementById("pub-" + id);
     if (!el) return;
     el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });

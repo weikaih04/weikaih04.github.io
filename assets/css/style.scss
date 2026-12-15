@@ -107,7 +107,7 @@ h2 {
 .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 .chip .n { font-weight: 400; opacity: 0.55; margin-left: 6px; }
 
-.group { padding-top: 34px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.group { scroll-margin-top: 12px; padding-top: 34px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
 .group:first-child { padding-top: 18px; }
 .group-name { font: 600 1.25rem/1.25 var(--display); margin: 0 0 4px; color: var(--ink); }
 .group-blurb { margin: 0; font-size: 0.92rem; color: var(--muted); max-width: 68ch; }
