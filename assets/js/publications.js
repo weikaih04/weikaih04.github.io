@@ -5,7 +5,7 @@
     "3d": {
       name: "3D perception & generation in the wild",
       filter: "3D Vision",
-      tags: [{ id: "blip3d" }, { id: "wilddet3d" }]
+      tags: [{ id: "wildtrack3d" }, { id: "blip3d" }, { id: "wilddet3d" }]
     },
     robotics: {
       name: "Vision-centric robot policies",
@@ -19,7 +19,7 @@
   };
   // Short names used for the paper tags under each research theme
   const SHORT = {
-    blip3d: "BLIP-3D", molmo3: "Molmo3",
+    wildtrack3d: "WildTrack3D", blip3d: "BLIP-3D", molmo3: "Molmo3",
     wilddet3d: "WildDet3D", sos: "SOC", gas: "Generate Any Scene", reflex: "Reflex", gam: "GAM",
     molmoact2: "MolmoAct2", molmo2: "Molmo2", ipt: "IPT", svg2: "SVG2", trajtok: "TrajTok",
     provision: "ProVision", tma: "Task Me Anything", mms: "m&m's"

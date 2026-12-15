@@ -123,7 +123,7 @@ test("approved theme tags retain their order while Robotics and classifications 
   const { themes } = setup();
   const cards = themes.innerHTML.split('<div class="theme">').slice(1);
   const tags = card => [...card.matchAll(/class="tag" href="#pub-([^"]+)" data-jump="[^"]+">([^<]+)<\/a>/g)].map(match => [match[1], match[2]]);
-  assert.deepEqual(tags(cards[0]), [["blip3d", "BLIP-3D"], ["wilddet3d", "WildDet3D"]]);
+  assert.deepEqual(tags(cards[0]), [["wildtrack3d", "WildTrack3D"], ["blip3d", "BLIP-3D"], ["wilddet3d", "WildDet3D"]]);
   assert.deepEqual(tags(cards[1]), [["reflex", "Reflex"], ["gam", "GAM"], ["molmoact2", "MolmoAct2"]]);
   assert.deepEqual(tags(cards[2]), [["molmo3", "Molmo3"], ["molmo2", "Molmo2"], ["ipt", "IPT"]]);
   assert.match(cards[1], /data-jump="gam">GAM<\/a>/);
