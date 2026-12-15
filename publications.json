@@ -34,7 +34,6 @@
         "demo": "https://huggingface.co/spaces/weikaih/WildTrack3D",
         "models": "https://huggingface.co/weikaih/WildTrack3D",
         "data": "https://huggingface.co/datasets/weikaih/WildTrack3D-2M",
-        "huggingface": "https://huggingface.co/collections/weikaih/wildtrack3d-6b17dfd1db21cf271c5df54b",
         "video": "https://weikaih04.github.io/img/papers/wildtrack3d.mp4"
       },
       "selected": true,
@@ -412,7 +411,7 @@
         "arxiv": "https://arxiv.org/abs/2604.08626",
         "website": "https://allenai.github.io/WildDet3D/",
         "code": "https://github.com/allenai/WildDet3D",
-        "huggingface": "https://huggingface.co/collections/allenai/wilddet3d-69d42220ec4f942f1951263e",
+        "models": "https://huggingface.co/collections/allenai/wilddet3d-69d42220ec4f942f1951263e",
         "demo": "https://huggingface.co/spaces/allenai/WildDet3D",
         "data": "https://huggingface.co/datasets/allenai/WildDet3D-Data",
         "blog": "https://allenai.org/blog/wilddet3d",
@@ -538,7 +537,7 @@
       "links": {
         "arxiv": "https://arxiv.org/abs/2601.10611",
         "code": "https://github.com/allenai/molmo2",
-        "huggingface": "https://huggingface.co/collections/allenai/molmo2",
+        "models": "https://huggingface.co/collections/allenai/molmo2",
         "data": "https://huggingface.co/collections/allenai/molmo2-data",
         "demo": "https://playground.allenai.org/?model=molmo2-8b",
         "blog": "https://allenai.org/molmo"
@@ -574,7 +573,7 @@
         "arxiv": "https://arxiv.org/abs/2510.09110",
         "website": "https://github.com/weikaih04/Synthetic-Detection-Segmentation-Grounding-Data",
         "code": "https://github.com/weikaih04/Synthetic-Detection-Segmentation-Grounding-Data",
-        "huggingface": "https://huggingface.co/collections/weikaih/sos-synthetic-object-segments-improves-detection-segmentat-682679751d20faa20800033c"
+        "data": "https://huggingface.co/collections/weikaih/sos-synthetic-object-segments-improves-detection-segmentat-682679751d20faa20800033c"
       },
       "selected": false,
       "tldr": "1M diverse and dense-annotated synthetic images composed by 20M synthetic object—boost GroundingDINO, Mask2Former on LVIS, gRefCOCO. First synthetic dataset surpassing real datasets in different models / benchmarks.",
@@ -636,7 +635,7 @@
         "website": "https://generate-any-scene.github.io/",
         "arxiv": "https://arxiv.org/abs/2412.08221",
         "code": "https://github.com/RAIVNLab/GenerateAnyScene",
-        "huggingface": "https://huggingface.co/datasets/UWGZQ/GenerateAnyScene"
+        "data": "https://huggingface.co/datasets/UWGZQ/GenerateAnyScene"
       },
       "selected": false,
       "tldr": "Scene graph programming generates infinite compositional scenes—systematically improves text-to-image, text-to-video and text-to-3D models. Also support RL training!",
@@ -674,7 +673,7 @@
       "links": {
         "arxiv": "https://arxiv.org/abs/2412.07012",
         "code": "https://github.com/JieyuZ2/ProVision",
-        "huggingface": "https://huggingface.co/datasets/Salesforce/ProVision-10M",
+        "data": "https://huggingface.co/datasets/Salesforce/ProVision-10M",
         "blog": "https://www.salesforce.com/blog/provision-multimodal-data-generation/"
       },
       "selected": false,
@@ -712,7 +711,7 @@
         "arxiv": "https://arxiv.org/abs/2406.11775",
         "website": "https://www.task-me-anything.org/",
         "code": "https://github.com/JieyuZ2/TaskMeAnything",
-        "huggingface": "https://huggingface.co/collections/jieyuz2/taskme-anything-667e1f31bdfedf6c0c3b2e03",
+        "data": "https://huggingface.co/collections/jieyuz2/taskme-anything-667e1f31bdfedf6c0c3b2e03",
         "blog": "https://snorkel.ai/blog/task-me-anything-innovating-multimodal-model-benchmarks/",
         "talk": "https://www.youtube.com/watch?v=J3ECnV8Yc_g"
       },
@@ -744,7 +743,7 @@
         "arxiv": "https://arxiv.org/abs/2403.11085",
         "website": "https://mnms-project.github.io/",
         "code": "https://github.com/RAIVNLab/mnms",
-        "huggingface": "https://huggingface.co/datasets/zixianma/mnms"
+        "data": "https://huggingface.co/datasets/zixianma/mnms"
       },
       "selected": false,
       "tldr": "First multi-modal tool-use benchmark—4K+ human-verified tasks with 33 tools, GPT-4V achieves only 24% success rate.",

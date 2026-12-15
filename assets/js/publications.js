@@ -28,7 +28,7 @@
     arxiv: "arXiv", code: "Code", website: "Website", huggingface: "HF", demo: "Demo", data: "Data",
     blog: "Blog", app: "App", models: "Models", eval: "Eval", talk: "Talk", video: "Video", paper: "Paper"
   };
-  const LINK_ORDER = ["website", "arxiv", "code"];
+  const LINK_ORDER = ["website", "paper", "arxiv", "code", "demo", "models", "data", "eval", "video", "blog", "talk", "app"];
   const ME = "Weikai Huang";
   const MAX_AUTHORS = 6;
   const NEWS_VISIBLE = 5;
