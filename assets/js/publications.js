@@ -25,7 +25,7 @@
     provision: "ProVision", tma: "Task Me Anything", mms: "m&m's"
   };
   const LINK_LABEL = {
-    arxiv: "Paper", code: "Code", website: "Website", huggingface: "HF", demo: "Demo", data: "Data",
+    arxiv: "Paper", code: "Code", website: "Website", demo: "Demo", data: "Data",
     blog: "Blog", app: "App", models: "Models", eval: "Eval", talk: "Talk", video: "Video", paper: "Paper"
   };
   const LINK_ORDER = ["website", "paper", "arxiv", "code", "demo", "models", "data", "eval", "video", "blog", "talk", "app"];

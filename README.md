@@ -75,6 +75,19 @@ Use `"local_video"` (an `.mp4` in `img/papers/`) for an autoplaying teaser, or `
 
 Do not write `github_stars` or `citations` by hand; the Action fills them in.
 
+### Link labels and order (fixed for every paper)
+
+Every paper shows its links in this one order, regardless of the order in `publications.json`:
+
+**Website → Paper → Code → Demo → Models → Data → Eval → Video → Blog → Talk → App**
+
+Rules:
+
+- **Paper**: use the `arxiv` key when the paper is on arXiv; it is displayed as "Paper". Use the `paper` key only when there is no arXiv link. If both are set, only the arXiv link is shown.
+- **No "HF" link.** Do not use the `huggingface` key. Put a Hugging Face link under `models` (weights or a model collection) or `data` (a dataset or a dataset collection).
+- Allowed keys: `website`, `arxiv`, `paper`, `code`, `demo`, `models`, `data`, `eval`, `video`, `blog`, `talk`, `app`. Do not invent new keys or labels.
+- The order lives in `LINK_ORDER` and the labels in `LINK_LABEL` in `assets/js/publications.js`. Change them there, never per paper.
+
 ## File Structure
 
 ```
