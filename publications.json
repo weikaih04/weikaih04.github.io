@@ -39,7 +39,7 @@
       "selected": true,
       "tldr": "Prompt once with a 2D box to track objects as metric 3D boxes throughout a video. Trained on 238K videos and 2.29M object tracks; reaches 49.0 vs. 30.5 3D AUC on datasets excluded from video training, with depth input.",
       "citations": 0,
-      "github_stars": 3
+      "github_stars": 5
     },
     {
       "id": "blip3d",
@@ -76,7 +76,7 @@
       "playback_rate": 1,
       "arxiv_id": "2612.04855",
       "github_repo": "SalesforceAIResearch/BLIP-3D",
-      "github_stars": 229,
+      "github_stars": 230,
       "links": {
         "website": "https://weikaih04.github.io/blip3d/",
         "arxiv": "https://arxiv.org/abs/2612.04855",
@@ -94,7 +94,7 @@
       "id": "molmo3",
       "group": "multimodal",
       "github_repo": "allenai/molmo3",
-      "github_stars": 96,
+      "github_stars": 98,
       "category": "Vision",
       "themes": [
         "3d",
@@ -175,7 +175,7 @@
       },
       "selected": false,
       "tldr": "Reconstructs observed geometry while completing unseen regions into textured 3D scenes. Reduces observed-region Chamfer distance vs. GenRecon by 22.6% on ScanNet++ and 44.4% on Replica.",
-      "github_stars": 26,
+      "github_stars": 27,
       "citations": 0
     },
     {
@@ -546,7 +546,7 @@
       },
       "selected": true,
       "tldr": "SOTA open-sourced VLM in video understanding and visual grounding by AI2—we open-source both data and weights to facilitate fully open research. Outperforms Qwen3-VL and Eagle 2.5 on video QA and grounding benchmarks. Try out our <a href='https://playground.allenai.org/?model=molmo2-8b' target='_blank' style='color: #2563eb; text-decoration: underline;'>interactive demo</a>!",
-      "github_stars": 777,
+      "github_stars": 778,
       "citations": 250
     },
     {
