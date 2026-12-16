@@ -6,7 +6,7 @@
       name: "3D perception & generation in the wild",
       blurb: "Open models and data that detect, track and generate objects in metric 3D from everyday images and videos.",
       filter: "3D Vision",
-      tags: [{ id: "wildtrack3d" }, { id: "blip3d" }, { id: "wilddet3d" }]
+      tags: [{ id: "wildtrack3d" }, { id: "wilddet3d", sep: " & " }, { id: "blip3d" }]
     },
     robotics: {
       name: "Vision-centric robot policies",
@@ -17,7 +17,7 @@
       name: "Agentic VLMs for the physical world",
       blurb: "Open vision-language models that ground, reason and act, with the data and benchmarks behind them.",
       filter: "Multimodal",
-      tags: [{ id: "molmo3" }, { id: "molmo2" }]
+      tags: [{ id: "molmo2" }, { id: "molmo3", label: "3", sep: " & " }]
     }
   };
   // Short names used for the paper tags under each research theme
@@ -62,9 +62,10 @@
       if (!media) return "";
       const posterPaper = montagePaper(media, media.poster_seconds);
       const tagItems = t.tags || PUBS.filter(p => inTheme(p, k) && p.selected).map(p => ({ id: p.id }));
-      const tags = tagItems.map(p => p.id
+      // Tags read as one line: "A & B, C". "sep" is the text before a tag (default ", ").
+      const tags = tagItems.map((p, i) => (i ? `<span class="tag-sep">${esc(p.sep || ", ")}</span>` : "") + (p.id
         ? `<a class="tag" href="#pub-${esc(p.id)}" data-jump="${esc(p.id)}">${esc(p.label || SHORT[p.id] || p.id)}</a>`
-        : `<span class="tag">${esc(p.label)}</span>`).join("");
+        : `<span class="tag">${esc(p.label)}</span>`)).join("");
       const label = `${t.name} overview`;
       const video = `<div class="theme-media">
         <video id="theme-video-${k}" src="${esc(media.video)}" muted loop playsinline preload="auto" tabindex="0" role="button" aria-label="Play ${esc(label)} video; press Space or Enter to toggle playback" poster="${esc(media.poster)}" data-theme="${k}">Your browser does not support embedded video.</video>

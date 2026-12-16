@@ -63,7 +63,7 @@ h1 { font: 600 2.7rem/1.1 var(--display); letter-spacing: -0.02em; margin: 0 0 6
 }
 .theme-name:hover { color: var(--accent); }
 p, .tldr.open { text-wrap: pretty; }
-.theme .tags { display: flex; flex-wrap: wrap; gap: 2px 12px; margin-top: 8px; }
+.theme .tags { margin-top: 8px; font-size: 0.82rem; color: var(--muted); white-space: pre-wrap; }
 .theme .tag { font-size: 0.82rem; color: var(--muted); }
 .theme .tag:hover { color: var(--accent); }
 
