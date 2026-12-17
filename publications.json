@@ -39,7 +39,7 @@
       "selected": true,
       "tldr": "Prompt once with a 2D box to track objects as metric 3D boxes throughout a video. Trained on 238K videos and 2.29M object tracks; reaches 49.0 vs. 30.5 3D AUC on datasets excluded from video training, with depth input.",
       "citations": 0,
-      "github_stars": 8
+      "github_stars": 14
     },
     {
       "id": "blip3d",
@@ -76,7 +76,7 @@
       "playback_rate": 1,
       "arxiv_id": "2612.04855",
       "github_repo": "SalesforceAIResearch/BLIP-3D",
-      "github_stars": 233,
+      "github_stars": 235,
       "links": {
         "website": "https://weikaih04.github.io/blip3d/",
         "arxiv": "https://arxiv.org/abs/2612.04855",
@@ -459,7 +459,7 @@
       "local_video": "img/papers/ipt.mp4",
       "playback_rate": 1,
       "github_repo": "weikaih04/Spatial-Imaginative-Token",
-      "github_stars": 106,
+      "github_stars": 107,
       "citations": 1
     },
     {
