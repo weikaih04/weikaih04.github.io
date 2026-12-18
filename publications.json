@@ -39,7 +39,7 @@
       "selected": true,
       "tldr": "Prompt once with a 2D box to track objects as metric 3D boxes throughout a video. Trained on 238K videos and 2.29M object tracks; reaches 49.0 vs. 30.5 3D AUC on datasets excluded from video training, with depth input.",
       "citations": 0,
-      "github_stars": 25
+      "github_stars": 28
     },
     {
       "id": "blip3d",
@@ -94,7 +94,7 @@
       "id": "molmo3",
       "group": "multimodal",
       "github_repo": "allenai/molmo3",
-      "github_stars": 112,
+      "github_stars": 116,
       "category": "Vision",
       "themes": [
         "3d",
@@ -375,7 +375,7 @@
       },
       "selected": true,
       "tldr": "SOTA VLAs by AI2—fully open weights, code, and data, including 720+ hours of bimanual demonstrations. 87.1% success on real-world zero-shot Franka tasks vs. 45.2% for π0.5.",
-      "github_stars": 846,
+      "github_stars": 847,
       "citations": 0
     },
     {
