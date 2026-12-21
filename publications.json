@@ -39,7 +39,7 @@
       "selected": true,
       "tldr": "Prompt once with a 2D box to track objects as metric 3D boxes throughout a video. Trained on 238K videos and 2.29M object tracks; reaches 49.0 vs. 30.5 3D AUC on datasets excluded from video training, with depth input.",
       "citations": 0,
-      "github_stars": 30
+      "github_stars": 31
     },
     {
       "id": "blip3d",
@@ -76,7 +76,7 @@
       "playback_rate": 1,
       "arxiv_id": "2612.04855",
       "github_repo": "SalesforceAIResearch/BLIP-3D",
-      "github_stars": 245,
+      "github_stars": 246,
       "links": {
         "website": "https://weikaih04.github.io/blip3d/",
         "arxiv": "https://arxiv.org/abs/2612.04855",
@@ -94,7 +94,7 @@
       "id": "molmo3",
       "group": "multimodal",
       "github_repo": "allenai/molmo3",
-      "github_stars": 125,
+      "github_stars": 127,
       "category": "Vision",
       "themes": [
         "3d",
