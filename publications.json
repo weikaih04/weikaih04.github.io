@@ -76,7 +76,7 @@
       "playback_rate": 1,
       "arxiv_id": "2612.04855",
       "github_repo": "SalesforceAIResearch/BLIP-3D",
-      "github_stars": 246,
+      "github_stars": 248,
       "links": {
         "website": "https://weikaih04.github.io/blip3d/",
         "arxiv": "https://arxiv.org/abs/2612.04855",
@@ -94,7 +94,7 @@
       "id": "molmo3",
       "group": "multimodal",
       "github_repo": "allenai/molmo3",
-      "github_stars": 127,
+      "github_stars": 128,
       "category": "Vision",
       "themes": [
         "3d",
