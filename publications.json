@@ -39,7 +39,7 @@
       "selected": true,
       "tldr": "Prompt once with a 2D box to track objects as metric 3D boxes throughout a video. Trained on 238K videos and 2.29M object tracks; reaches 49.0 vs. 30.5 3D AUC on datasets excluded from video training, with depth input.",
       "citations": 0,
-      "github_stars": 32
+      "github_stars": 33
     },
     {
       "id": "blip3d",
@@ -94,7 +94,7 @@
       "id": "molmo3",
       "group": "multimodal",
       "github_repo": "allenai/molmo3",
-      "github_stars": 135,
+      "github_stars": 136,
       "category": "Vision",
       "themes": [
         "3d",
@@ -318,7 +318,7 @@
       "selected": true,
       "tldr": "Turns 3D grounding (WildDet3D) into strong robot policies—controlled through point and box prompts. SOTA on LIBERO-PRO: 61% vs. 53% for π0.5; 17/20 vs. 4/20 successes on a real YAM under visual shift.",
       "github_stars": 59,
-      "citations": 8
+      "citations": 9
     },
     {
       "id": "molmoact2",
