@@ -375,7 +375,7 @@
       },
       "selected": true,
       "tldr": "SOTA VLAs by AI2—fully open weights, code, and data, including 720+ hours of bimanual demonstrations. 87.1% success on real-world zero-shot Franka tasks vs. 45.2% for π0.5.",
-      "github_stars": 848,
+      "github_stars": 849,
       "citations": 0
     },
     {
@@ -460,7 +460,7 @@
       "playback_rate": 1,
       "github_repo": "weikaih04/Spatial-Imaginative-Token",
       "github_stars": 107,
-      "citations": 1
+      "citations": 2
     },
     {
       "id": "svg2",
