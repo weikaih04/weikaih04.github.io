@@ -76,7 +76,7 @@
       "playback_rate": 1,
       "arxiv_id": "2612.04855",
       "github_repo": "SalesforceAIResearch/BLIP-3D",
-      "github_stars": 249,
+      "github_stars": 251,
       "links": {
         "website": "https://weikaih04.github.io/blip3d/",
         "arxiv": "https://arxiv.org/abs/2612.04855",
@@ -94,7 +94,7 @@
       "id": "molmo3",
       "group": "multimodal",
       "github_repo": "allenai/molmo3",
-      "github_stars": 139,
+      "github_stars": 141,
       "category": "Vision",
       "themes": [
         "3d",
@@ -375,7 +375,7 @@
       },
       "selected": true,
       "tldr": "SOTA VLAs by AI2—fully open weights, code, and data, including 720+ hours of bimanual demonstrations. 87.1% success on real-world zero-shot Franka tasks vs. 45.2% for π0.5.",
-      "github_stars": 849,
+      "github_stars": 851,
       "citations": 0
     },
     {
@@ -750,7 +750,7 @@
       "selected": false,
       "tldr": "First multi-modal tool-use benchmark—4K+ human-verified tasks with 33 tools, GPT-4V achieves only 24% success rate.",
       "github_stars": 47,
-      "citations": 60
+      "citations": 61
     }
   ]
 }
