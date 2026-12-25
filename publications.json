@@ -39,7 +39,7 @@
       "selected": true,
       "tldr": "Prompt once with a 2D box to track objects as metric 3D boxes throughout a video. Trained on 238K videos and 2.29M object tracks; reaches 49.0 vs. 30.5 3D AUC on datasets excluded from video training, with depth input.",
       "citations": 0,
-      "github_stars": 33
+      "github_stars": 35
     },
     {
       "id": "blip3d",
