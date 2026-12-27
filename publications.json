@@ -76,7 +76,7 @@
       "playback_rate": 1,
       "arxiv_id": "2612.04855",
       "github_repo": "SalesforceAIResearch/BLIP-3D",
-      "github_stars": 251,
+      "github_stars": 252,
       "links": {
         "website": "https://weikaih04.github.io/blip3d/",
         "arxiv": "https://arxiv.org/abs/2612.04855",
@@ -375,7 +375,7 @@
       },
       "selected": true,
       "tldr": "SOTA VLAs by AI2—fully open weights, code, and data, including 720+ hours of bimanual demonstrations. 87.1% success on real-world zero-shot Franka tasks vs. 45.2% for π0.5.",
-      "github_stars": 851,
+      "github_stars": 852,
       "citations": 0
     },
     {
