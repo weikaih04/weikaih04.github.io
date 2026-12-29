@@ -611,7 +611,7 @@
       },
       "selected": false,
       "tldr": "Don't patchify videos—tokenize by trajectory. TrajTok learns object trajectories end-to-end via implicit spatiotemporal clustering, decoupling token count from video duration. Efficient yet performant: TrajViT2 achieves best accuracy at scale on video classification & retrieval with efficiency on par with token-merging methods; TrajVLM shows strong long-video reasoning as a VLM connector.",
-      "github_stars": 63,
+      "github_stars": 64,
       "citations": 8
     },
     {
